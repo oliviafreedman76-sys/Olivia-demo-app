@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b3474">
+<title>Olivia Demo Bank</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:#10264b;background:#edf3ff}
+*{box-sizing:border-box}body{margin:0}.app{max-width:480px;min-height:100vh;margin:auto;background:#f8faff;box-shadow:0 0 24px #10264b18}
+header{padding:24px 20px;background:linear-gradient(135deg,#08295f,#1456a5);color:#fff}
+.brand{font-size:21px;font-weight:850;letter-spacing:.4px}.sub{font-size:13px;opacity:.9;margin-top:5px}
+.demo{display:inline-block;margin-top:13px;padding:5px 9px;border:1px solid #fff9;border-radius:5px;font-size:11px;font-weight:800;letter-spacing:1px}
+main{padding:20px}h1{font-size:24px;margin:7px 0}p{color:#596b86;line-height:1.5}
+label{display:block;margin:16px 0 6px;font-weight:700;font-size:14px}
+input{width:100%;padding:14px;border:1px solid #cbd7e9;border-radius:10px;font-size:16px}
+button{border:0;border-radius:10px;background:#1053a4;color:white;font-weight:750;font-size:16px;padding:14px;width:100%;margin-top:18px;cursor:pointer}
+.error{display:none;color:#b42318;font-size:13px;margin-top:10px}
+.hint,.fine{font-size:12px;color:#687991}.panel{background:white;border:1px solid #dce6f6;border-radius:15px;padding:17px;margin:14px 0;box-shadow:0 3px 12px #183b680b}
+.name{font-size:21px;font-weight:800}.meta{font-size:13px;color:#6b7b92;margin-top:3px}
+.balances{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:18px;background:linear-gradient(135deg,#082f70,#1255a5);color:white;border-radius:15px;margin:15px 0}
+.balances small{font-size:12px}.amount{font-size:clamp(19px,5vw,25px);font-weight:850;margin-top:7px;white-space:nowrap}
+.heading{font-weight:800;margin-bottom:6px}.line{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #edf1f7;font-size:14px}.line:last-child{border:0}.line strong{text-align:right}.credit{color:#087a43}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.actions button{margin:0;padding:12px 4px;font-size:12px;background:#e7efff;color:#0b438c}
+.logout{background:#e8eef8;color:#15345e}.hidden{display:none!important}
+footer{text-align:center;padding:18px;color:#718098;font-size:11px}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand">SAMPLE BANK</div>
+  <div class="sub">Fictional mobile banking prototype</div>
+  <div class="demo">DEMO ONLY · NOT A REAL BANK</div>
+</header>
+<main>
+  <section id="login-screen">
+    <h1>Sign in to your demo</h1>
+    <p>Enter the sample login details to view the fictional account dashboard.</p>
+    <form id="login-form">
+      <label for="username">Demo username</label>
+      <input id="username" name="username" value="olivia.demo" autocomplete="username" required>
+      <label for="password">Demo password</label>
+      <input id="password" name="password" type="password" placeholder="Enter demo password" autocomplete="current-password" required>
+      <button type="submit">Log in to demo</button>
+      <div id="error-msg" class="error" role="alert">Incorrect demo username or password. Please try again.</div>
+    </form>
+    <p class="hint">Username: <b>olivia.demo</b><br>Password: <b>Demo780!</b></p>
+  </section>
+
+  <section id="dashboard-screen" class="hidden">
+    <h1>Account overview</h1>
+    <p>Welcome to your fictional sample account.</p>
+    <div class="panel">
+      <div class="name">Olivia Freedman</div>
+      <div class="meta">Sample customer · USD · Demo profile</div>
+      <div class="demo" style="background:#fff4d6;color:#765000;border-color:#e8ce8a">FICTIONAL ACCOUNT</div>
+    </div>
+    <div class="balances">
+      <div><small>Available balance</small><div class="amount">$780,000.00</div></div>
+      <div><small>Present balance</small><div class="amount">$780,000.00</div></div>
+    </div>
+    <div class="panel">
+      <div class="heading">Account details</div>
+      <div class="line"><span>Account type</span><strong>Demo savings</strong></div>
+      <div class="line"><span>Demo location</span><strong>Tennessee (fictional)</strong></div>
+      <div class="line"><span>Currency</span><strong>USD</strong></div>
+      <div class="line"><span>Status</span><strong>Demo only</strong></div>
+    </div>
+    <div class="panel">
+      <div class="heading">Illustrative activity</div>
+      <div class="line"><span>Sample credit · 13 Dec</span><strong class="credit">+$500,000.00</strong></div>
+      <div class="line"><span>Sample credit · 10 Dec</span><strong class="credit">+$15,000.00</strong></div>
+      <div class="line"><span>Sample credit · 05 Dec</span><strong class="credit">+$265,000.00</strong></div>
+      <p class="fine">These are illustrative examples, not actual deposits, transactions, or evidence of funds.</p>
+    </div>
+    <div class="actions">
+      <button type="button" onclick="alert('Transfers are disabled in this demo.')">Transfer</button>
+      <button type="button" onclick="alert('Cards are disabled in this demo.')">Cards</button>
+      <button type="button" onclick="alert('This is a demo-only feature.')">More</button>
+    </div>
+    <button id="logout-btn" class="logout" type="button">Log out</button>
+  </section>
+</main>
+<footer>Independent fictional prototype. Not affiliated with a bank. No real account, deposits, transfers, or banking services.</footer>
+</div>
+
+<script>
+const loginForm = document.getElementById('login-form');
+const loginScreen = document.getElementById('login-screen');
+const dashboardScreen = document.getElementById('dashboard-screen');
+const errorMsg = document.getElementById('error-msg');
+const logoutBtn = document.getElementById('logout-btn');
+
+loginForm.addEventListener('submit', function(e) {
+  e.preventDefault();
+  const user = document.getElementById('username').value.trim();
+  const pass = document.getElementById('password').value;
+
+  if (user === 'olivia.demo' && pass === 'Demo780!') {
+    errorMsg.style.display = 'none';
+    loginScreen.classList.add('hidden');
+    dashboardScreen.classList.remove('hidden');
+    window.scrollTo(0, 0);
+  } else {
+    errorMsg.style.display = 'block';
+  }
+});
+
+logoutBtn.addEventListener('click', function() {
+  document.getElementById('username').value = '';
+  document.getElementById('password').value = '';
+  dashboardScreen.classList.add('hidden');
+  loginScreen.classList.remove('hidden');
+  errorMsg.style.display = 'none';
+  window.scrollTo(0, 0);
+});
+</script>
+</body>
+</html>
