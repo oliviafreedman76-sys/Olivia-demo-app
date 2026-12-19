@@ -93,7 +93,7 @@ footer{text-align:center;padding:18px;color:#718098;font-size:11px}
 <div class="line"><span>Nov 03 · Grocery purchase</span><strong>−$125.00</strong></div>
 <div class="line"><span>Nov 01 · Sample salary deposit</span><strong>+$3,500.00</strong></div>
 
-<p class="fine">All transactions are fictional examples for demonstration purposes only. They are not actual bank records.</p>
+<p class="fine">All transactions are save</p>
 
     </div>
     <div class="actions">
@@ -101,8 +101,32 @@ footer{text-align:center;padding:18px;color:#718098;font-size:11px}
       <button type="button" onclick="alert('Cards are disabled in this demo.')">Cards</button>
       <button type="button" onclick="alert('This is a demo-only feature.')">More</button>
     </div>
-    <div id="transfer-form" style="display:none;">
-  <h2>Make a Demo Transfer</h2>
+  
+<div id="transfer-form" style="display:none;">
+  <h2>Make a Payment</h2>
+
+  <label>Recipient name</label>
+  <input type="text" id="recipient"
+         placeholder="Enter recipient name">
+
+  <label>Account number / IBAN</label>
+  <input type="text" id="iban"
+         placeholder="Enter sample account reference">
+
+  <label>Amount</label>
+  <input type="number" id="amount"
+         min="0.01" step="0.01"
+         placeholder="Enter amount">
+
+  <p>Fictional payment simulation. No money will be transferred.</p>
+
+  <button type="button"
+    onclick="alert('This is a simulated payment. No money has been transferred.')">
+    PAY
+  </button>
+</div>
+
+  <h2>Make a Transfer</h2>
   <label>Recipient name</label>
   <input type="text" id="recipient" placeholder="Enter recipient name">
 
