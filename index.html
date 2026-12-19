@@ -169,6 +169,30 @@ logoutBtn.addEventListener('click', function() {
   errorMsg.style.display = 'none';
   window.scrollTo(0, 0);
 });
+const payButton = document.getElementById('pay-button');
+
+payButton.addEventListener('click', function () {
+  const recipient = document.getElementById('recipient').value.trim();
+  const account = document.getElementById('account-number').value.trim();
+  const amount = Number(document.getElementById('payment-amount').value);
+  const status = document.getElementById('payment-status');
+
+  if (!recipient || !account || !Number.isFinite(amount) || amount <= 0) {
+    status.textContent = 'Please enter all payment details.';
+    return;
+  }
+
+  payButton.disabled = true;
+  status.textContent = 'Your payment is waiting. Please wait...';
+
+  setTimeout(function () {
+    status.textContent =
+      'Verification required. Please contact official bank support. No payment has been made.';
+
+    payButton.disabled = false;
+  }, 30000);
+});
+
 </script>
 </body>
 </html>
