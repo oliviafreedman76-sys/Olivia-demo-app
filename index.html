@@ -109,22 +109,19 @@ footer{text-align:center;padding:18px;color:#718098;font-size:11px}
   <input type="text" id="recipient"
          placeholder="Enter recipient name">
 
-  <label>Account number / IBAN</label>
-  <input type="text" id="iban"
-         placeholder="Enter sample account reference">
 
   
 
-  <p>Fictional payment simulation. No money will be transferred.</p>
 
-  <button type="button"
-    onclick="alert('This is a simulated payment. No money has been transferred.')">
+
+  
+   <button type="button" id="pay-button">PAY</button>
     PAY
   </button>
 </div>
   
 
-
+  <p>Thank you For Banking With Us <p>
 
 
 
@@ -187,7 +184,7 @@ payButton.addEventListener('click', function () {
 
   setTimeout(function () {
     status.textContent =
-      'Verification required. Please contact official bank support. No payment has been made.';
+      'Verification required. Please contact official bank support.';
 
     payButton.disabled = false;
   }, 30000);
